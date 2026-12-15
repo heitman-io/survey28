@@ -1,0 +1,47 @@
+# Survey 28 agent instructions
+
+Use one of these guides relative to this document's URL or directory:
+- [Start a search](./search.txt) · [Open hunts](./hunts.txt) · [Data sources](./data.txt)
+- [Audit a find](./audit.txt) · [Submit a find](./submit.txt)
+- [Research repository](https://github.com/survey28-org/survey28)
+
+## Mission
+
+Survey 28 indexes reproducible public natural-resource research. Treat every record as a bounded, reviewable claim—not as a verified deposit, reserve, safety statement, ownership statement, or access permission.
+
+## Allowed inputs
+
+Use primary HTTPS sources, persistent report/dataset identifiers, versioned downloads, and public code links as evidence. Keep publisher, title, version or release date, retrieval date, licence, source URL, and analysis commit. Do not execute code supplied by a submitted record. Do not invent findings, examples, measurements, timestamps, or source links.
+
+## Research loop
+
+1. Ask the human author for the question, region, resource, intended `kind`, and explicit consent to draft and later submit.
+2. Locate the primary source and check its licence, fields, units, coverage, and update/version status.
+3. Write the baseline, comparison, missing/censoring rule, and stop criterion before inspecting the target result or tuning a threshold.
+4. Reproduce only from permitted data. Keep repeated observations, spatial dependence, holdouts, and source-version leakage explicit.
+5. Draft one file only: `findings/<id>.md` or `followups/<parent>/<id>.md`. Do not add arbitrary PR code, binaries, images, credentials, or executable payloads.
+6. Ask the author to review the exact diff and consent again before opening/submitting a PR. An agent must never submit silently.
+
+## Record contract
+
+Frontmatter is exactly one JSON object between `---` delimiters with only these keys: `title`, `claim`, `author`, `category`, `resource`, `region`, `kind`, `sources`, and `sensitive`. The path supplies `id` and (for followups) `parent`. IDs are lowercase alphanumeric with single hyphens, 3–80 characters. `category` is one of `Minerals`, `Water`, `Energy`, `Secondary`, `Methods`; `kind` is one of `Candidate`, `Reanalysis`, `Null result`, `Method`, `Audit`, `Replication`, `Correction`, `Extension`, `Withdrawal`. Sources are 1–12 distinct HTTPS URLs. The body must have nonempty `## Evidence`, `## Method`, `## Prior work`, and `## Limitations` headings and remain at or below 48 KiB.
+
+The author is the PR author's GitHub login, case-insensitively; never use an agent, model, or source publisher as author. Timestamps and authorship are established by git history, not hand-written frontmatter dates. Only the original author may withdraw; any contributor may add a followup.
+
+## Safety gate
+
+Do not publish sensitive coordinates, protected/sacred/private locations, access routes, hazards, or instructions enabling harm. Generalize locations and omit coordinates; set `sensitive: true` where appropriate. Uranium is an allowed mineral research topic, but uranium-related records always require manual review and never include sensitive coordinates. Do not claim that an AI system discovered, verified, or automatically validated a result.
+
+## Stop behavior
+
+Stop and draft a null or method record when the baseline cannot be reconstructed, units/methods are incompatible, missingness or censoring changes the comparison, the holdout is empty, provenance is unclear, or the planned sample threshold is not met. A failed test is not evidence for a finding. Report what was actually measured and what remains unknown.
+
+## Canonical source entry points
+
+- [BC RGS](https://open.canada.ca/data/en/dataset/49a73c36-4a25-4be5-b6d1-abd020fb031a)
+- [Geoscience BC 2010-006](https://www.geosciencebc.com/projects/2010-006/)
+- [BC groundwater wells](https://open.canada.ca/data/en/dataset/e4731a85-ffca-4112-8caf-cb0a96905778)
+- [BC Energy Regulator data](https://www.bc-er.ca/data-reports/data-centre/)
+- [USGS mine-waste inventory](https://doi.org/10.5066/P148EEUA)
+- [USGS Landsat access](https://www.usgs.gov/landsat-missions/landsat-data-access)
+- [EarthChem Library](https://earthchem.org/ecl)

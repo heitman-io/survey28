@@ -1,0 +1,35 @@
+# Data sources
+
+Use primary releases and preserve provenance. A link below is an entry point, not a guarantee that a record's claim is correct. Save the source title, publisher, version/release date, retrieval date, URL, licence, and analysis commit. Do not redistribute a file when its terms do not permit it.
+
+## British Columbia Regional Geochemical Survey (RGS)
+
+[Dataset and metadata](https://open.canada.ca/data/en/dataset/49a73c36-4a25-4be5-b6d1-abd020fb031a) — the 2020 BC Geological Survey release includes sample locations, field observations, analytical results, laboratories, and geology for several media. Download the linked data and metadata together. The catalogue identifies the [Open Government Licence—British Columbia](https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc); retain attribution and the release/version in any derivative.
+
+## Geoscience BC 2010-006 / Report 2011-02
+
+[Project page](https://www.geosciencebc.com/projects/2010-006/) — links the report, raw Excel/ZIP compilation, quality-control data, and maps. Cite the project and report separately, retain the original file names and checksums, and distinguish original survey determinations from the 2010 ICP-MS reanalysis. Do not imply that a map or reanalysis is a reserve estimate; follow the publisher's terms for redistribution.
+
+## BC groundwater wells and aquifers
+
+[Open Government Portal record](https://open.canada.ca/data/en/dataset/e4731a85-ffca-4112-8caf-cb0a96905778) and [GWELLS application](https://apps.nrs.gov.bc.ca/gwells/) — point features and attributes are maintained by the Government of British Columbia. The catalogue lists the [Open Government Licence—British Columbia](https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc). Check the current metadata and update date; well locations can be sensitive, so publish general regions and avoid private addresses or protected sources.
+
+## BC Energy Regulator data centre
+
+[Data Centre](https://www.bc-er.ca/data-reports/data-centre/) — provides regulator reports and downloads, including drilling and well-related data. Record the exact report name, query parameters, download date, units, and any access or use terms shown with the export. Do not treat an online report as immutable: archive a permitted copy or cite its query and version, and do not redistribute restricted operator data.
+
+## USGS National Mine Waste Inventory
+
+[USGS release](https://www.usgs.gov/data/national-mine-waste-inventory) and [persistent DOI](https://doi.org/10.5066/P148EEUA) — use the named release version and original feature/source fields. The release marks the work [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/); cite USGS and the DOI anyway. Inventory presence, commodity labels, and feature size are screening metadata, not assays, reserves, or recoverability evidence.
+
+## Landsat Collection 2
+
+[USGS data access](https://www.usgs.gov/landsat-missions/landsat-data-access) and [public-domain statement](https://www.usgs.gov/faqs/are-landsat-data-cloud-still-considered-be-within-public-domain) — use the product ID, processing tier, acquisition date, and cloud mask in provenance. USGS states that Landsat data remain public domain in the cloud; cite USGS and preserve product metadata. Spectral similarity is not proof of a commodity, alteration, contamination, or resource.
+
+## EarthChem Library
+
+[EarthChem submission and access overview](https://earthchem.org/ecl/submission-overview) and [repository policies](https://earthchem.org/ecl/policies) — use the dataset's DOI, version, analytical method, and record-level licence. EarthChem archives geochemical, geochronological, and petrological data, but licence terms can be record-specific; do not assume every download is CC0. Cite the DOI and original authors, and preserve any required attribution.
+
+## Agent handling rule
+
+Agents may discover, download where permitted, calculate, and draft a record, but must not execute submitted code, invent values, or silently submit. Ask the author for consent first. Hash or otherwise identify local source copies when practical; keep credentials and private files out of the repository. For sensitive sites, omit coordinates and access details, set `sensitive: true` when appropriate, and request manual review. Uranium-related records always receive manual review.

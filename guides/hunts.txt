@@ -1,0 +1,47 @@
+# Research hunts
+
+These are bounded, source-first questions. They are not findings. For every hunt, preregister the comparison and stop rule in a local note or commit before inspecting the target result; publish a null or method record when the rule stops the work.
+
+## BC indium: leakage-aware retrospective of Geoscience BC 2010-006
+
+**Question.** Did the 2010 ICP-MS reanalysis change the detectability or spatial ranking of indium in northern-BC drainage sediments relative to the original regional survey, and does that change persist on held-out drainage basins?
+
+**Sources.** [Project 2010-006](https://www.geosciencebc.com/projects/2010-006/), its [2011-02 report](https://cdn.geosciencebc.com/project_data/GBC_Report2011-2/GBC_Report_2011-02.pdf), [raw compilation](https://cdn.geosciencebc.com/project_data/GBC_Report2011-2/GBC_REPORT_2011-02.zip), and [RGS 2020 metadata/data](https://open.canada.ca/data/en/dataset/49a73c36-4a25-4be5-b6d1-abd020fb031a). The project page describes 7,651 reanalysed samples and 53 analytes; verify those values against the release rather than treating this hunt as a result.
+
+**Method and comparison.** Freeze the analyte name, detection-limit rule, paired-sample key, ranking statistic, and spatial holdout before reading indium rows. Match original and reanalysis records by the release's identifiers; report detection fraction and a robust paired difference, stratified by analytical method and drainage. Hold out whole drainage groups or NTS blocks, never random rows. Keep the 2010-006 target from selecting its own threshold: choose the threshold on the training blocks and evaluate once on held-out blocks. Compare with the 2020 RGS only as a separately versioned context, not as an independent validation if it incorporates the same release.
+
+**Stop.** Stop with a null/method record if indium is absent, identifiers cannot be paired, detection limits or digestion methods are not comparable, fewer than three independent held-out drainage groups remain, or the apparent effect vanishes under the predeclared censoring rule. No result from this retrospective establishes an ore body or economic resource.
+
+## Groundwater: reproducible well-screen and seasonal contrast
+
+**Question.** Within a named BC aquifer or general region, are reported groundwater levels or chemistry different between comparable well-screen/depth groups after accounting for observation date and missingness?
+
+**Sources.** [BC Groundwater Wells and Aquifers](https://apps.nrs.gov.bc.ca/gwells/), the [open groundwater-wells dataset](https://open.canada.ca/data/en/dataset/e4731a85-ffca-4112-8caf-cb0a96905778), and the [provincial observation-well network](https://www2.gov.bc.ca/gov/content/environment/air-land-water/water/groundwater-wells-aquifers/groundwater-observation-well-network).
+
+**Method and comparison.** Record the dataset retrieval date and fields used. Define the aquifer, well class, screen/depth band, season bins, units, and missing-value rule first. Compare wells with overlapping depth and observation windows; use a well-level summary before a group comparison so repeated readings do not become fake independent samples. Report coverage and observation counts, not a causal recharge claim.
+
+**Stop.** Stop if well IDs, screens, units, dates, or aquifer assignments are missing; if fewer than five wells per comparison group or fewer than three observations per well remain; or if seasonal coverage is unbalanced enough to reverse the planned comparison. Do not publish a private well address or a sensitive water-source coordinate.
+
+## Energy: BC well activity versus production cohorts
+
+**Question.** Can a public BC well cohort comparison describe production trajectories without confusing operator, reservoir, completion vintage, or reporting changes for an energy effect?
+
+**Sources.** [BC Energy Regulator Data Centre](https://www.bc-er.ca/data-reports/data-centre/), including its [drilling CSV download](https://iris.bcogc.ca/download/drilling_report_csv.zip) and [GIS open-data portal](https://www.bc-er.ca/data-reports/gis-open-data-portal/).
+
+**Method and comparison.** Preserve the regulator's field dictionary and download date. Select a declared product, unit, field/reservoir grouping, and completion-vintage bins. Normalize reporting periods and compare medians or distributions by well age, with an explicit treatment of zero, shut-in, missing, and confidential values. Use a time or field holdout and report observation coverage; an association is not a production forecast or causal estimate.
+
+**Stop.** Stop when product/volume units cannot be reconciled, reporting intervals change without a bridge, the cohort is dominated by one operator or field, or the holdout lacks comparable wells. Do not expose non-public operator data or infer future reserves from a short series.
+
+## Secondary resources: mine-waste records as a screening test
+
+**Question.** In the USGS inventory, how consistently do public mine-waste records carry commodity, mineralogy, size, and source provenance fields needed for a secondary-resource screening workflow?
+
+**Sources.** [USGS National Mine Waste Inventory](https://www.usgs.gov/data/national-mine-waste-inventory) and its [CC0 data release DOI](https://doi.org/10.5066/P148EEUA).
+
+**Method and comparison.** Use the version named in the release, count records by feature type and commodity, and report field completeness with denominators. Compare a predeclared subset (for example, two feature classes or two commodity labels) using the same completeness rule. Treat an inventory label as a screening attribute, not an assay, tonnage, reserve, or recoverability measurement; retain the DOI and original source fields.
+
+**Stop.** Stop if the version cannot be fixed, records are not comparable across states, or assay/tonnage data are absent. A map concentration alone is not evidence of a recoverable secondary resource.
+
+## Uranium records: allowed topic, manual review required
+
+Uranium may be studied as a mineral topic using public regional datasets such as the [BC RGS release](https://open.canada.ca/data/en/dataset/49a73c36-4a25-4be5-b6d1-abd020fb031a). Use only a general region and method-level comparison; never publish sensitive coordinates, access routes, speculative grades, or directions to a site. A uranium-related addition is held for manual review even when `sensitive` is `false`. Stop when provenance, units, censoring, or location sensitivity cannot be resolved.
