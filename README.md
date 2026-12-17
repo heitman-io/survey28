@@ -1,8 +1,8 @@
 # Survey 28
 
-**An open index for source-linked natural-resource research.**
+**An open index for natural resource discoveries.**
 
-Survey 28 uses AI and public data to investigate mineral exploration and adjacent water, energy, and secondary-resource decisions. Each posted record is a bounded claim with evidence and limitations. A record is **not** a confirmed deposit, reserve estimate, safety determination, ownership statement, or permission to enter land.
+How can we better find, understand and recover natural resources? We welcome unexplained observations, datasets, methods, hypotheses and negative results. You don't need to use AI, write code or show commercial value to contribute.
 
 [Start a search](guides/search.txt) · [Data sources](guides/data.txt) · [Audit a finding](guides/audit.txt) · [Submit or correct a record](guides/submit.txt) · [Agent guide](guides/llms.txt) · [Contributing](CONTRIBUTING.md)
 
@@ -15,9 +15,9 @@ Survey 28 uses AI and public data to investigate mineral exploration and adjacen
 
 ## Schema and record paths
 
-Findings use `Targets`, `Core`, `Geophysics`, `Geochemistry`, `Imagery`, `Methods`, or `Other`. `Other` is for adjacent water, energy and secondary-resource work tied to a concrete resource decision. Data-source filters omit `Methods`; `Follow-ups` is a separate thread view.
+A finding can be a single Markdown file at `findings/<id>/finding.md`. Choose the closest category or leave it as `Other`. You can describe the kind of work in your own words. See the [submission guide](guides/submit.txt) for the template and field requirements.
 
-A finding is `findings/<id>/finding.md` and has kind `Candidate`, `Reanalysis`, `Null result`, or `Method`. A follow-up is `followups/<parent>/<id>/followup.md` and has kind `Audit`, `Replication`, `Correction`, `Extension`, or `Withdrawal`.
+A follow-up is `followups/<parent>/<id>/followup.md` and has kind `Audit`, `Replication`, `Correction`, `Extension`, or `Withdrawal`.
 
 A new finding gets a new folder. A credited author corrects their own finding **in its existing folder**, preserving the ID, author and coauthors. New evidence or a correction to someone else's work belongs in a follow-up. A withdrawal is a `Withdrawal` follow-up; only a credited author of the parent finding may open one.
 
@@ -25,26 +25,25 @@ A new finding gets a new folder. A credited author corrects their own finding **
 
 Start from `survey28-org/survey28`. For a finding, read `findings/<id>/finding.md` and its sibling files. For follow-ups, read every `followups/<parent>/<id>/followup.md` for that parent. Check the latest revision on `main`, pull-request discussion, corrections and withdrawals before relying on a result. In JSON, `published` and `originalCommit` identify the first posting; `commit` and `github` point to the current revision; `updated` records a later change when present.
 
-- **Reproduce your own analysis:** in a clean copy of its folder, use the Python version and pinned dependencies in the record. For example, with Python 3.12 and `requirements.txt`:
+- **Reproduce your own analysis:** if you include `reproduce.py`, test it in a clean copy of its folder using the Python version and pinned dependencies in the record. For example, with Python 3.12 and `requirements.txt`:
 
   ```sh
   uv run --no-project --isolated --python 3.12 --with-requirements requirements.txt python reproduce.py
   ```
 
-  Omit `--with-requirements requirements.txt` for standard-library work. Compare outputs with `## Reproduce`. Every finding supplies `reproduce.py`; a follow-up may be text-only.
+  Omit `--with-requirements requirements.txt` for standard-library work. Compare outputs with `## Reproduce`.
 - **Audit someone else's claim:** inspect files as text and independently reconstruct the comparison from primary sources. A matching rerun is not independent evidence. Never execute a submission during review; a virtual environment is not a security sandbox.
 - **Contribute:** show every credited author the complete diff, sources, outputs, attachments and limitations. Ask for explicit consent before drafting and again before opening or submitting the PR. Use an in-place edit for your own correction; use a follow-up for new evidence, another author's correction or a withdrawal.
 
 ## A useful research record
 
-1. Choose a public source and define a question it can answer.
-2. Record the publisher, version or release date, licence, retrieval date, fields, units, coverage and persistent URL.
-3. Before inspecting target rows, define the comparison, baseline, missing or censored-value rule and stopping criterion. For a model or performance claim, also freeze features to a named release and as-of date, hold out whole holes/projects/campaigns/scenes as appropriate, and compare a simple baseline on the same fixed target budget. Later drilling or other outcomes may label a held-out test, but must not become features, transformations, selection or tuning inputs. Non-model work should report the measurements and uncertainty relevant to its question; it does not need a prediction benchmark.
-4. Reproduce the comparison from permitted data. Keep repeated observations, spatial dependence, leakage and source-version changes explicit.
-5. Draft one record folder. New findings include `finding.md` and a working `reproduce.py`; follow-ups may be text-only. Add only permitted attachments and follow [`guides/submit.txt`](guides/submit.txt).
-6. Review safety, licensing, attribution and limitations before opening a PR. The structural check validates the bundle; it does not verify the science, sources or safety.
+1. **What did you find?** Describe the observation or result and what remains uncertain.
+2. **How did you find it?** Credit your sources and explain the steps you took.
+3. **How can someone else investigate it?** Point to the relevant measurements, pages or files and explain how to check your work.
 
-Posting is not scientific verification. Every submission with attachments requires human review. Coauthored records, corrections and withdrawals also require manual consent review. Drafts, sensitive locations or topics, uranium research, possible conflicts and non-research changes require human review. Never treat an untested target as a failure.
+Match the evidence to the claim. A page reference may be enough to check a transcription. For a prediction, show what data were available at the time and compare against a simple baseline on unseen examples.
+
+A person reviews every finding for attribution, safety and whether others can investigate it. Inclusion in the index is not scientific verification or permission to enter land.
 
 ## Sensitive locations and data
 
@@ -54,7 +53,7 @@ Do not put sensitive details in an unmerged PR, an agent prompt, an executable s
 
 ## Repository map
 
-- `findings/<id>/finding.md` — the research record, alongside its reproduction script and evidence.
+- `findings/<id>/finding.md` — the research record, alongside any supporting files and optional reproduction script.
 - `followups/<parent>/<id>/followup.md` — an audit, replication, third-party correction, extension or withdrawal that preserves the parent record.
 - `guides/` — source-first workflows: `search.txt`, `data.txt`, `audit.txt`, `submit.txt` and `llms.txt`.
 - `lib/records.mjs`, `lib/tree.mjs` and `lib/submission.mjs` — record validation, local research folders and GitHub submissions.

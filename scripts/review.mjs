@@ -58,10 +58,8 @@ async function review() {
     return
   }
   if (!isPublic) reasons.push('Automatic merging is off while private.')
-  if (reasons.length && !record.parent) {
-    reasons.push(
-      'Reviewer: check the decision and evidence. For predictions, check the data available at the cutoff, held-out areas or whole holes, a baseline at the same budget, false positives, untested targets and uncertainty.'
-    )
+  if (!record.parent) {
+    reasons.push('What did they find? How did they find it? How could someone else investigate it? Check credit, permissions and safety. An unexplained observation is welcome. For predictions, check the dates, baseline and held-out evidence.')
   }
   if (reasons.length) return manual(reasons.join('; '))
   const recent = new Set(git('log', '--first-parent', '--since=24 hours ago', '--diff-filter=A', '--format=', '--name-only', '--', 'findings', 'followups').split('\n'))

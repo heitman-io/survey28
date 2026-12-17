@@ -2,39 +2,32 @@
 
 - Record path: `findings/<id>/finding.md` or `followups/<parent>/<id>/followup.md`
 - Purpose: new finding / in-place correction / audit / replication / correction / extension / withdrawal
-- Kind: `Candidate` / `Reanalysis` / `Null result` / `Method` / `Audit` / `Replication` / `Correction` / `Extension` / `Withdrawal`
-- Category: `Targets` / `Core` / `Geophysics` / `Geochemistry` / `Imagery` / `Methods` / `Other`
 - Submitting GitHub login:
-- Record `author`:
-- Record `coauthors` (if any):
+- Record author and coauthors:
 - Parent finding (for a follow-up):
-- Summary of the evidence and change:
+- What did you find, and what changed?
+
+Read [`guides/submit.txt`](../guides/submit.txt) for the complete technical contract and its minimal example.
 
 ## Checklist
 
-Check only the boxes that apply.
+Check only what applies.
 
-### Path, credits and purpose
+### Record and credits
 
-- [ ] This PR contains exactly one record and only permitted files in its record folder.
-- [ ] **New finding:** this adds a new `findings/<id>/` folder, uses a finding kind, and includes `finding.md` and `reproduce.py`.
-- [ ] **Follow-up:** this adds `followups/<parent>/<id>/followup.md`, uses a follow-up kind, and preserves the parent record. A script is included only when useful; text-only follow-ups omit `pythonVersion` and `## Reproduce`.
-- [ ] **In-place correction:** this edits the existing finding folder and preserves its ID, original `author` and `coauthors`; it does not create a new finding or replace the record's history. The submitter is a credited author.
-- [ ] **Correction to someone else's work or new evidence:** this is a follow-up, not an in-place edit or duplicate finding.
-- [ ] **Withdrawal:** this is a `Withdrawal` follow-up, and the submitter is credited on the parent finding.
-- [ ] I showed every credited author the complete diff, sources, outputs, attachments, licences and limitations, and obtained explicit consent before opening or submitting this PR.
+- [ ] This PR contains exactly one record and only permitted files beside it.
+- [ ] The path and purpose are correct: new findings are new folders; follow-ups use a required follow-up kind; my in-place correction preserves the existing ID and credited authors.
+- [ ] Follow-ups preserve the parent’s source credit. Any correction or withdrawal is proposed through the appropriate path and by a credited author where required.
+- [ ] Every credited author saw the complete diff, evidence, sources, outputs, limitations, licences, and attachments, and gave explicit consent before this PR.
 
-### Record content
+### Evidence and safety
 
-- [ ] Frontmatter has only the schema fields, with 1–12 distinct HTTPS `sources`, a Boolean `sensitive`, and valid category and kind for this path.
-- [ ] The record has nonempty `## Evidence`, `## Method`, `## Prior work` and `## Limitations` sections and states units, denominators, missing or censored values, uncertainty and what the evidence cannot establish.
-- [ ] **If this is a model or performance claim:** features are frozen to a named release and as-of date; later drilling or other outcomes are labels only; whole holes/projects/campaigns/scenes are held out as appropriate; and a simple baseline is compared on the same eligible data and target budget with false positives, practical effort, uncertainty and mistakes reported.
-- [ ] **If this is not a model or performance claim:** I documented the measurements and comparison relevant to the question; I did not treat an untested target as a failure or imply a prediction benchmark.
-- [ ] Every finding includes a readable `reproduce.py`, matching `pythonVersion` and a nonempty `## Reproduce`; a follow-up script, if present, has the same matching fields.
-- [ ] Attachments are permitted and redistributable, contain no credentials or sensitive metadata, and have matching image captions when applicable.
-- [ ] I removed precise sensitive locations, access routes, private or restricted data and harmful instructions; `sensitive: true` is set when warranted.
+- [ ] Frontmatter follows the current contract; the claim is a plain summary, and the record has nonempty `## Evidence`, `## Method`, and `## Prior work` sections.
+- [ ] I stated relevant measurements, uncertainty, limitations, and what the evidence cannot establish. Predictive or performance claims use the stricter evaluation described in the submission guide; I did not imply one where none was run.
+- [ ] Scripts and attachments are optional and, if supplied, follow the size, format, caption, permission, provenance, and review rules in the submission guide. Script metadata and `## Reproduce` are present when a script is included.
+- [ ] I removed sensitive locations, private or restricted material, credentials, harmful instructions, and unsafe metadata; `sensitive: true` is set when warranted.
 
-### Local submission
+### Local review
 
 - [ ] I ran `npm run check -- <path> <github-login>` from Node 24+ and reviewed the result.
 - [ ] I understand that structural checks and publication are not scientific verification, and that source terms and limitations remain visible.
