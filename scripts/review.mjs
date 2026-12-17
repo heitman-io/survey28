@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process'
-import { parseRecord, validateAddition } from '../lib/records.mjs'
+import { parseBundle, parseRecord, validateAddition } from '../lib/records.mjs'
+import { readSubmission } from '../lib/submission.mjs'
 import { readRecords } from '../lib/tree.mjs'
 
 const { PR_NUMBER: number, GITHUB_EVENT_NAME, GITHUB_REPOSITORY } = process.env
@@ -34,7 +35,7 @@ function held(pr) {
   return pr.state !== 'open' || pr.draft || pr.base.ref !== 'main' || pr.labels.some(l => l.name.toLowerCase() === 'hold')
 }
 
-function review() {
+async function review() {
   const pr = api(pull)
   if (pr.state !== 'open') return
   const isPublic = api('').visibility === 'public'
@@ -43,33 +44,25 @@ function review() {
   const base = git('rev-parse', 'HEAD')
   const head = pr.head.sha
   if (base !== pr.base.sha) return manual('Main changed. Rerun against the latest revision.')
-  if (pr.changed_files !== 1) return manual('Only a single new research file is eligible.')
-
-  // Compare immutable revisions, not a mutable PR file list. Reject symlinks,
-  // executable files and large blobs before loading the proposed text.
-  const { files } = api(`/compare/${base}...${head}?per_page=1`)
-  const [file] = files
-  if (files.length !== 1 || file.status !== 'added' || !/^(findings|followups)\/.+\.md$/.test(file.filename)) {
-    return manual('Add one finding or follow-up without changing existing files.')
-  }
-  const tree = api(`/git/trees/${head}?recursive=1`)
-  const entry = tree.tree.find(e => e.path === file.filename)
-  if (tree.truncated || entry?.mode !== '100644' || entry.sha !== file.sha || entry.size > 49152) {
-    return manual('Expected a regular Markdown file no larger than 48 KiB in a fully readable tree.')
-  }
-  const blob = api(`/git/blobs/${entry.sha}`)
+  const submission = await readSubmission(pr, api)
+  if (!submission) return manual('Update your branch from main and submit one new record or a correction to one existing finding.')
   const existing = readRecords()
   let record, reasons
   try {
-    const text = new TextDecoder('utf-8', { fatal: true }).decode(Buffer.from(blob.content, 'base64'))
-    record = parseRecord(file.filename, text)
-    reasons = validateAddition(record, existing, pr.user.login)
+    record = parseBundle(submission.entries)
+    const previous = submission.previous && parseRecord(record.path, submission.previous)
+    reasons = validateAddition(record, existing, pr.user.login, previous)
   } catch (error) {
     feedback('Validation failed: ' + error.message, isPublic)
     process.exitCode = 1
     return
   }
-  if (!isPublic) reasons.push('Automatic publication is off while private.')
+  if (!isPublic) reasons.push('Automatic merging is off while private.')
+  if (reasons.length && !record.parent) {
+    reasons.push(
+      'Reviewer: check the decision and evidence. For predictions, check the data available at the cutoff, held-out areas or whole holes, a baseline at the same budget, false positives, untested targets and uncertainty.'
+    )
+  }
   if (reasons.length) return manual(reasons.join('; '))
   const recent = new Set(git('log', '--first-parent', '--since=24 hours ago', '--diff-filter=A', '--format=', '--name-only', '--', 'findings', 'followups').split('\n'))
   if (existing.filter(r => recent.has(r.path) && r.author.toLowerCase() === record.author.toLowerCase()).length >= 5) {
@@ -84,7 +77,7 @@ function review() {
   if (!result.merged) return manual('GitHub declined the merge.')
   // Pushes made with GITHUB_TOKEN do not start push workflows.
   api('/actions/workflows/publish.yml/dispatches', 'POST', { ref: 'main' })
-  feedback(`Merged at ${result.sha}. Publication is not scientific verification.`, true)
+  feedback(`Merged at ${result.sha}. An index entry is not scientific verification.`, true)
 }
 
-review()
+await review()
