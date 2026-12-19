@@ -62,7 +62,7 @@ async function review() {
   if (!isPublic) reasons.push('Automatic merging is off while private')
   if (reasons.length) return manual(reasons.join('; ') + '.')
   if (!['OWNER', 'MEMBER', 'COLLABORATOR'].includes(pr.author_association)) {
-    const created = Date.parse(api(`/users/${pr.user.login}`).created_at)
+    const created = Date.parse(run('gh', ['api', `/users/${pr.user.login}`, '--jq', '.created_at']).trim())
     if (!Number.isFinite(created) || Date.now() - created < 7 * 86400000) {
       return manual('GitHub accounts less than seven days old need a maintainer to merge.')
     }
