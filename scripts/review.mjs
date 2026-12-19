@@ -1,11 +1,12 @@
 import { execFileSync } from 'node:child_process'
 import { parseBundle, parseRecord, validateAddition } from '../lib/records.mjs'
-import { readSubmission } from '../lib/submission.mjs'
+import { attachmentHolds, readSubmission } from '../lib/submission.mjs'
 import { readRecords } from '../lib/tree.mjs'
 
 const { PR_NUMBER: number, GITHUB_EVENT_NAME, GITHUB_REPOSITORY } = process.env
-if (GITHUB_EVENT_NAME !== 'pull_request_target' || GITHUB_REPOSITORY !== 'survey28-org/survey28' || !/^[1-9]\d*$/.test(number)) {
-  throw new Error('Expected a Survey 28 pull_request_target event.')
+const dispatch = GITHUB_EVENT_NAME === 'workflow_dispatch' && process.env.GITHUB_REF === 'refs/heads/main'
+if ((!dispatch && GITHUB_EVENT_NAME !== 'pull_request_target') || GITHUB_REPOSITORY !== 'survey28-org/survey28' || !/^[1-9]\d*$/.test(number)) {
+  throw new Error('Expected a Survey 28 pull request or a manual review from main.')
 }
 const marker = '<!-- survey28-review -->'
 const pull = `/pulls/${number}`
@@ -39,8 +40,8 @@ async function review() {
   const pr = api(pull)
   if (pr.state !== 'open') return
   const isPublic = api('').visibility === 'public'
-  const manual = reason => feedback('Manual review required. ' + reason, isPublic)
-  if (held(pr)) return manual('The PR is on hold, a draft, or not targeting main.')
+  const manual = reason => feedback(`Manual review required. ${reason}`, isPublic)
+  if (held(pr)) return manual('Automatic posting is paused while this PR is a draft, has the hold label or targets a branch other than main.')
   const base = git('rev-parse', 'HEAD')
   const head = pr.head.sha
   if (base !== pr.base.sha) return manual('Main changed. Rerun against the latest revision.')
@@ -57,25 +58,31 @@ async function review() {
     process.exitCode = 1
     return
   }
-  if (!isPublic) reasons.push('Automatic merging is off while private.')
-  if (!record.parent) {
-    reasons.push('What did they find? How did they find it? How could someone else investigate it? Check credit, permissions and safety. An unexplained observation is welcome. For predictions, check the dates, baseline and held-out evidence.')
+  reasons.push(...attachmentHolds(submission.entries))
+  if (!isPublic) reasons.push('Automatic merging is off while private')
+  if (reasons.length) return manual(reasons.join('; ') + '.')
+  if (!['OWNER', 'MEMBER', 'COLLABORATOR'].includes(pr.author_association)) {
+    const created = Date.parse(api(`/users/${pr.user.login}`).created_at)
+    if (!Number.isFinite(created) || Date.now() - created < 7 * 86400000) {
+      return manual('GitHub accounts less than seven days old need a maintainer to merge.')
+    }
   }
-  if (reasons.length) return manual(reasons.join('; '))
   const recent = new Set(git('log', '--first-parent', '--since=24 hours ago', '--diff-filter=A', '--format=', '--name-only', '--', 'findings', 'followups').split('\n'))
   if (existing.filter(r => recent.has(r.path) && r.author.toLowerCase() === record.author.toLowerCase()).length >= 5) {
     return manual('Five additions by this account in the past 24 hours.')
   }
 
   const latest = api(pull)
-  if (held(latest) || latest.head.sha !== head || api('/git/ref/heads/main').object.sha !== base || api('').visibility !== 'public') {
+  if (held(latest) || latest.head.sha !== head || latest.base.sha !== base ||
+      api('/git/ref/heads/main').object.sha !== base || api('').visibility !== 'public') {
     return manual('Review state changed. Rerun against the latest revision.')
   }
   const result = api(`${pull}/merge`, 'PUT', { sha: head, merge_method: 'squash', commit_title: `Add ${record.path} (#${number})` })
   if (!result.merged) return manual('GitHub declined the merge.')
   // Pushes made with GITHUB_TOKEN do not start push workflows.
   api('/actions/workflows/publish.yml/dispatches', 'POST', { ref: 'main' })
-  feedback(`Merged at ${result.sha}. An index entry is not scientific verification.`, true)
+  const path = record.parent ? `${record.parent}#followup-${record.id}` : record.id
+  feedback(`Automatic checks passed. Merged at ${result.sha}. [View on Survey 28](https://survey28.org/${path}) once deployment finishes. These checks do not verify the science.`, false)
 }
 
 await review()

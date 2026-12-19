@@ -55,7 +55,7 @@ All records need nonempty `## Evidence`, `## Method`, and `## Prior work` sectio
 
 ## Scripts and optional files
 
-Only put permitted files beside the record. Do not use nested folders, executable permissions, symlinks, credentials, private data, or vendored packages. Attachments require human review; structural checks do not establish their accuracy or safety.
+Only put permitted files beside the record. Do not use nested folders, executable permissions, symlinks, credentials, private data, or vendored packages. Authors must inspect attachments before submitting. Structural checks do not establish their accuracy or safety.
 
 `reproduce.py` is optional (64 KiB maximum). If included, it must be your own readable script, rebuild the key result from primary data rather than a hard-coded answer or submitted table, use relative paths, and not install packages, launch other programs, depend on secrets, or execute another contributor’s script. Document the data release or as-of vintage, stable download or query, input checksum where available, manual preparation, random seed, and expected output. Its frontmatter must include `pythonVersion` (major.minor) and its Markdown must have a nonempty `## Reproduce` section.
 
@@ -74,6 +74,12 @@ Do not turn an observation into a performance claim. For a predictive or perform
 Show every credited author the complete diff, sources, outputs, limitations, licences, and attachments. Ask every credited author for explicit consent before drafting and again before opening or submitting. Keep protected, sacred, private, hazardous, or otherwise sensitive locations private: generalize regions, omit coordinates and access details, and set `sensitive: true` when appropriate. Uranium-related records are general regional research only and require manual review; do not include sensitive coordinates, access instructions, speculative grades, or directions to a site. Do not claim that an AI system authored, verified, or discovered a result. Do not post spam, credentials, harmful instructions, or restricted material.
 
 Original research and guides use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): credit the author and every coauthor, link to the record, and indicate changes. The repository software is [MIT licensed](../LICENSE); reports, datasets, maps, and other evidence retain their own terms.
+
+## Automatic posting
+
+Ready findings and follow-ups can merge and publish immediately after automated checks, including records with valid attachments. GitHub checks authorship, structure, duplicate claims, attachment formats and signs of sensitive material. It does not run submitted scripts, inspect the science or verify permissions. Use a draft if you want time to review. Drafts are still public.
+
+Maintainers review sensitive records, possible duplicate titles, flagged files, coauthor consent, edits, corrections and withdrawals. Outside contributors with GitHub accounts under seven days old and authors with five additions in the last 24 hours need a maintainer to merge. A maintainer can pause automatic posting with `hold`. Marking a draft ready or removing `hold` restarts the checks.
 
 ## Check and open the PR
 

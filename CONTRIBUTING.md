@@ -33,4 +33,4 @@ If you included a script, test it from a clean disposable copy and compare its o
 npm run check -- findings/your-id/finding.md your-login
 ```
 
-A structural check catches contract errors; it does not establish scientific accuracy, source validity, safety, or endorsement. New findings receive manual review. Follow-up review and text-only follow-up rules remain as described in the submission guide. A public PR is public even if it never merges.
+A ready PR can merge and publish automatically, including when it contains attachments. Use a draft to pause posting. A public PR is public even if it never merges. The [posting rules](guides/submit.txt) describe which cases go to a maintainer. Checks do not establish scientific accuracy, source validity, safety or endorsement.

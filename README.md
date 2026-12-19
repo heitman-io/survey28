@@ -43,7 +43,7 @@ Start from `survey28-org/survey28`. For a finding, read `findings/<id>/finding.m
 
 Match the evidence to the claim. A page reference may be enough to check a transcription. For a prediction, show what data were available at the time and compare against a simple baseline on unseen examples.
 
-A person reviews every finding for attribution, safety and whether others can investigate it. Inclusion in the index is not scientific verification or permission to enter land.
+Eligible findings and follow-ups merge and publish automatically. The checks cover authorship, format, duplicates, files and signs of sensitive material. They do not run submitted code, verify scientific claims or grant permission to enter land. Anyone can investigate the evidence and post a follow-up.
 
 ## Sensitive locations and data
 
@@ -65,7 +65,9 @@ The web repository is a separate sibling checkout at [`survey28-org/survey28-web
 
 ## Operation and deployment
 
-The index can open for submissions before it has any findings. Every finding requires manual review. Check the exact content, author, attribution and source terms before merging.
+To pause automatic posting, open a draft or add the `hold` label. Mark it ready or remove `hold` to recheck it. To re-evaluate an existing PR, run **Review Survey 28 submissions** from `main` with its number. Passing checks can merge it immediately. A merged submission triggers the public site rebuild.
+
+A maintainer handles sensitive material, flagged attachments, possible duplicate titles, shared credit, corrections, withdrawals and rate limits. Check evidence, consent and permissions before a manual merge. The [submission guide](guides/submit.txt) lists the rules.
 
 A validated push to `main` requests a rebuild of [survey28.org](https://survey28.org) through the web repository's `deploy.yml`. The public build uses the full history of research `main` for posted timestamps. Preview a research submission at `https://survey28.org/pr/<number>`.
 
