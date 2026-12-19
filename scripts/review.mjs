@@ -43,8 +43,9 @@ async function review() {
   if (held(pr)) return manual('Automatic posting is paused while this PR is a draft, has the hold label or targets a branch other than main.')
   const base = git('rev-parse', 'HEAD')
   const head = pr.head.sha
-  if (base !== pr.base.sha) return manual('Main changed. Rerun against the latest revision.')
-  const submission = await readSubmission(pr, api)
+  // GitHub can retain the PR's original base SHA after other findings merge.
+  // Compare against the same trusted checkout used for credit and duplicate checks.
+  const submission = await readSubmission(pr, api, base)
   if (!submission) return manual('Update your branch from main and submit one new record or a correction to one existing finding.')
   const existing = readRecords()
   let record, reasons
@@ -72,8 +73,7 @@ async function review() {
   }
 
   const latest = api(pull)
-  if (held(latest) || latest.head.sha !== head || latest.base.sha !== base ||
-      api('/git/ref/heads/main').object.sha !== base || api('').visibility !== 'public') {
+  if (held(latest) || latest.head.sha !== head || api('/git/ref/heads/main').object.sha !== base || api('').visibility !== 'public') {
     return manual('Review state changed. Rerun against the latest revision.')
   }
   const result = api(`${pull}/merge`, 'PUT', { sha: head, merge_method: 'squash', commit_title: `Add ${record.path} (#${number})` })
