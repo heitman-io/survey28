@@ -65,7 +65,7 @@ The web repository is a separate sibling checkout at [`survey28-org/survey28-web
 
 ## Operation and deployment
 
-To pause automatic posting, open a draft or add the `hold` label. Mark it ready or remove `hold` to recheck it. To re-evaluate an existing PR, run **Review Survey 28 submissions** from `main` with its number. Passing checks can merge it immediately. A merged submission triggers the public site rebuild.
+To pause automatic posting, open a draft or add the `hold` label. Mark it ready or remove `hold` to recheck it. To re-evaluate an existing PR, rerun its **Review Survey 28 submissions** check in GitHub Actions. Passing checks can merge it immediately.
 
 A maintainer handles sensitive material, flagged attachments, possible duplicate titles, shared credit, corrections, withdrawals and rate limits. Check evidence, consent and permissions before a manual merge. The [submission guide](guides/submit.txt) lists the rules.
 

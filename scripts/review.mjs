@@ -4,9 +4,8 @@ import { attachmentHolds, readSubmission } from '../lib/submission.mjs'
 import { readRecords } from '../lib/tree.mjs'
 
 const { PR_NUMBER: number, GITHUB_EVENT_NAME, GITHUB_REPOSITORY } = process.env
-const dispatch = GITHUB_EVENT_NAME === 'workflow_dispatch' && process.env.GITHUB_REF === 'refs/heads/main'
-if ((!dispatch && GITHUB_EVENT_NAME !== 'pull_request_target') || GITHUB_REPOSITORY !== 'survey28-org/survey28' || !/^[1-9]\d*$/.test(number)) {
-  throw new Error('Expected a Survey 28 pull request or a manual review from main.')
+if (GITHUB_EVENT_NAME !== 'pull_request_target' || GITHUB_REPOSITORY !== 'survey28-org/survey28' || !/^[1-9]\d*$/.test(number)) {
+  throw new Error('Expected a Survey 28 pull_request_target event.')
 }
 const marker = '<!-- survey28-review -->'
 const pull = `/pulls/${number}`

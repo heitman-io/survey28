@@ -1,11 +1,5 @@
 name: Review Survey 28 submissions
 on:
-  workflow_dispatch:
-    inputs:
-      number:
-        description: Open research PR to recheck and merge if eligible
-        required: true
-        type: string
   pull_request_target:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review, converted_to_draft, labeled, unlabeled]
@@ -19,7 +13,6 @@ concurrency:
   queue: max
 jobs:
   review:
-    if: github.event_name == 'pull_request_target' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -36,4 +29,4 @@ jobs:
       - run: node scripts/review.mjs
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ github.event.pull_request.number || inputs.number }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
